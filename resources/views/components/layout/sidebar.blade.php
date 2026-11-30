@@ -1,4 +1,4 @@
-<aside class="sidebar">
+<aside class="sidebar" id="appSidebar" aria-label="Navegación principal">
 
     <div class="sidebar-header">
         {{-- Logo: si tenés el SVG podés reemplazar esto con <img src="..."> --}}
@@ -8,6 +8,10 @@
             </span>
             <span class="sidebar-brand-text">ClinData</span>
         </div>
+
+        <button type="button" class="sidebar-close" data-sidebar-close aria-label="Cerrar menú">
+            <i class="bi bi-x-lg"></i>
+        </button>
     </div>
 
     <nav class="sidebar-nav">

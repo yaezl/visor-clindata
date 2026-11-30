@@ -21,9 +21,12 @@
 
 <body>
 
-<div class="app-layout">
+<div class="app-layout" data-app-shell>
 
     <x-layout.sidebar />
+
+    {{-- Fondo oscuro que cierra el menú en mobile --}}
+    <div class="sidebar-backdrop" data-sidebar-backdrop aria-hidden="true"></div>
 
     <div class="app-content">
 
@@ -38,10 +41,6 @@
     </div>
 
 </div>
-
-<script>
-    // Importado desde app.js, pero necesitamos sidebar.js también
-</script>
 
 </body>
 </html>

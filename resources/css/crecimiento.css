@@ -1,4 +1,3 @@
-/* ═══════════════════════════════════════════════════════════════ crecimiento.css — Panel de Control de Crecimiento Usa las variables del sistema definidas en variables.css ═══════════════════════════════════════════════════════════════ */
 /* ── Wrapper principal ──────────────────────────────────────── */
 .crec-panel {
     padding: 4px 0 8px;
@@ -233,6 +232,7 @@
 /* ── Tabs del gráfico ───────────────────────────────────────── */
 .crec-tabs {
     display: flex;
+    flex-wrap: wrap;
     gap: 4px;
     margin-bottom: 12px;
 }
@@ -477,4 +477,21 @@
 .crec-proximo-anio {
     font-size: .7rem;
     opacity: .8;
+}
+
+
+/* ── Responsive ─────────────────────────────────────────────── */
+@media (max-width: 575.98px) {
+    .crec-proximo {
+        flex-wrap: wrap;
+        padding: 14px 16px;
+    }
+
+    .crec-proximo-texto { min-width: 0; flex: 1 1 140px; }
+
+    .crec-grafico-wrap,
+    .crec-tabla-wrap,
+    .crec-percentiles-panel { padding: 12px; }
+
+    .crec-canvas-wrap { height: 200px; }
 }

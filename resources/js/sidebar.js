@@ -1,47 +1,38 @@
 /**
- * Sidebar de ClinData:
- * - Desktop (>= 992px): botón "toggle" colapsa/expande el ancho del sidebar.
- * - Mobile (< 992px): el sidebar se comporta como off-canvas (se abre/cierra
- *   con un botón hamburguesa en el topbar) usando la clase .cd-sidebar-mobile-open.
+ * Sidebar de ClinData
+ * - Desktop (>= 992px): fijo a la izquierda.
+ * - Mobile/tablet (< 992px): off-canvas. Se abre con la hamburguesa del topbar
+ *   y se cierra con la X, el fondo oscuro, Escape o al navegar.
  */
 document.addEventListener('DOMContentLoaded', () => {
-    const appShell = document.querySelector('.cd-app-shell');
-    const collapseBtn = document.querySelector('[data-cd-sidebar-toggle]');
-    const mobileOpenBtn = document.querySelector('[data-cd-sidebar-mobile-toggle]');
-    const backdrop = document.querySelector('[data-cd-sidebar-backdrop]');
+    const shell = document.querySelector('[data-app-shell]');
+    if (!shell) return;
 
-    if (!appShell) return;
+    const openBtn = document.querySelector('[data-sidebar-open]');
+    const closeBtns = document.querySelectorAll('[data-sidebar-close], [data-sidebar-backdrop]');
+    const sidebar = document.getElementById('appSidebar');
+    const desktop = window.matchMedia('(min-width: 992px)');
 
-    const isDesktop = () => window.matchMedia('(min-width: 992px)').matches;
+    const setOpen = (open) => {
+        shell.classList.toggle('is-sidebar-open', open);
+        document.body.classList.toggle('sidebar-scroll-lock', open);
+        if (openBtn) openBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open && sidebar) sidebar.querySelector('a, button')?.focus({ preventScroll: true });
+        if (!open && openBtn && !desktop.matches) openBtn.focus({ preventScroll: true });
+    };
 
-    // Toggle de colapsado en desktop
-    if (collapseBtn) {
-        collapseBtn.addEventListener('click', () => {
-            if (isDesktop()) {
-                appShell.classList.toggle('is-sidebar-collapsed');
-            } else {
-                appShell.classList.remove('cd-sidebar-mobile-open');
-            }
-        });
-    }
+    openBtn?.addEventListener('click', () => setOpen(true));
+    closeBtns.forEach((el) => el.addEventListener('click', () => setOpen(false)));
 
-    // Apertura off-canvas en mobile
-    if (mobileOpenBtn) {
-        mobileOpenBtn.addEventListener('click', () => {
-            appShell.classList.add('cd-sidebar-mobile-open');
-        });
-    }
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && shell.classList.contains('is-sidebar-open')) setOpen(false);
+    });
 
-    if (backdrop) {
-        backdrop.addEventListener('click', () => {
-            appShell.classList.remove('cd-sidebar-mobile-open');
-        });
-    }
+    // Al elegir una sección, cerramos el menú (la navegación recarga la página)
+    sidebar?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
 
-    // Si el usuario redimensiona la ventana y pasa a desktop, limpiamos el estado mobile
-    window.addEventListener('resize', () => {
-        if (isDesktop()) {
-            appShell.classList.remove('cd-sidebar-mobile-open');
-        }
+    // Si se pasa a desktop con el menú abierto, limpiamos el estado
+    desktop.addEventListener('change', (e) => {
+        if (e.matches) setOpen(false);
     });
 });

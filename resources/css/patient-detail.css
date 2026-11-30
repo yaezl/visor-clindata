@@ -36,6 +36,7 @@
     display: flex;
     align-items: center;
     gap: 16px;
+    min-width: 0;
 }
 
 .patient-detail-avatar {
@@ -58,6 +59,7 @@
     font-weight: 700;
     color: var(--hu-text);
     margin: 0 0 4px;
+    overflow-wrap: anywhere;
 }
 
 .patient-detail-meta {
@@ -143,6 +145,7 @@
     font-size: .89rem;
     font-weight: 600;
     color: var(--hu-text);
+    overflow-wrap: anywhere;
 }
 
 .patient-info-chip-value.text-danger {
@@ -224,7 +227,7 @@
 }
 
 .patient-summary-panel.open {
-    max-height: 2000px;
+    max-height: none; /* el contenido apilado en mobile supera cualquier alto fijo */
     opacity: 1;
     padding: 26px 28px;
 }
@@ -422,9 +425,27 @@
 
 @media (max-width: 576px) {
     .patient-detail-header {
-        flex-direction: column;
-        align-items: flex-start;
+        padding: 16px;
     }
+
+    .patient-summary-panel.open {
+        padding: 16px;
+    }
+
+    .patient-summary-toggle {
+        padding: 14px 16px;
+        justify-content: flex-start;
+        text-align: left;
+    }
+
+    .patient-detail-avatar {
+        width: 44px;
+        height: 44px;
+        min-width: 44px;
+        font-size: 1rem;
+    }
+
+    .patient-detail-name { font-size: 1.05rem; }
 
     .patient-detail-info-row {
         grid-template-columns: 1fr;

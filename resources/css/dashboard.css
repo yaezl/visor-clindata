@@ -5,6 +5,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px 16px;
     margin-bottom: 24px;
 }
 
@@ -590,4 +592,86 @@
     .cal-day-panel {
         padding: 13px;
     }
+}
+
+/* ══════════════════════════════════════════════════
+   Responsive
+   ══════════════════════════════════════════════════ */
+
+@media (max-width: 991.98px) {
+    .patient-table th,
+    .patient-table td { padding-left: 16px; padding-right: 16px; }
+}
+
+@media (max-width: 767.98px) {
+    /* Tabla → lista de tarjetas */
+    .patient-table,
+    .patient-table tbody,
+    .patient-table tr,
+    .patient-table td { display: block; width: 100%; }
+
+    .patient-table thead {
+        position: absolute;
+        width: 1px; height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+    }
+
+    .patient-table tbody tr.patient-row {
+        padding: 14px 16px;
+        border-bottom: 1px solid var(--hu-border);
+    }
+
+    .patient-table tbody tr.patient-row:last-child { border-bottom: none; }
+
+    .patient-table td {
+        padding: 4px 0;
+        border-bottom: none;
+        font-size: .9rem;
+    }
+
+    .patient-table td:first-child { padding-bottom: 8px; }
+
+    .patient-table td[data-label] {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+    }
+
+    .patient-table td[data-label]::before {
+        content: attr(data-label);
+        font-size: .72rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: .06em;
+        color: var(--hu-text-secondary);
+    }
+
+    .patient-name { overflow-wrap: anywhere; }
+
+    .patient-table .patient-arrow { display: none; }
+
+    .patient-table .patient-empty { padding: 32px 16px; }
+}
+
+@media (max-width: 575.98px) {
+    .dashboard-title { font-size: 1.25rem; }
+
+    .btn-calendar {
+        width: 100%;
+        justify-content: center !important;
+    }
+
+    .stats-card { padding: 16px 20px; }
+
+    .stats-row { gap: 12px; }
+
+    .cal-legend {
+        flex-wrap: wrap;
+        justify-content: flex-start;
+        gap: 8px 16px;
+    }
+
+    #calendar-page .card-body { padding: 16px !important; }
 }

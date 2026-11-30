@@ -15,6 +15,7 @@ body {
 .app-layout {
     display: flex;
     height: 100vh;
+    height: 100dvh; /* mobile: descuenta la barra del navegador */
 }
 
 .app-content {
@@ -23,6 +24,7 @@ body {
     flex-direction: column;
     min-width: 0;
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
 }
 
@@ -55,4 +57,28 @@ body {
 .form-control:focus {
     border-color: var(--hu-primary);
     box-shadow: 0 0 0 .15rem rgba(0,55,100,.15);
+}
+
+/* ── Responsive ─────────────────────────────────── */
+
+/* Evita que el contenido largo (nombres, diagnósticos) desborde horizontalmente */
+.page-content {
+    -webkit-overflow-scrolling: touch;
+    overflow-x: hidden;
+}
+
+@media (max-width: 991.98px) {
+    .page-content { padding: 24px; }
+}
+
+@media (max-width: 575.98px) {
+    .page-content { padding: 16px; }
+
+    .card { border-radius: 14px; }
+
+    /* iOS hace zoom al enfocar inputs con fuente < 16px */
+    .form-control,
+    .form-select {
+        font-size: 16px !important;
+    }
 }

@@ -1,6 +1,11 @@
 <header class="topbar">
 
-    <div>
+    <button type="button" class="topbar-menu-btn" data-sidebar-open
+        aria-controls="appSidebar" aria-expanded="false" aria-label="Abrir menú">
+        <i class="bi bi-list"></i>
+    </button>
+
+    <div class="topbar-text">
 
         <div class="topbar-title">
 
@@ -8,7 +13,7 @@
 
         </div>
 
-        <h3 class="topbar-greeting">
+        <h3 class="topbar-greeting text-truncate">
 
             Hola,
             {{ Auth::user()->personal?->persona?->nombres ?? 'Profesional' }}
