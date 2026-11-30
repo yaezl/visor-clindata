@@ -38,3 +38,65 @@
     align-items: center;
     font-weight: 600;
 }
+
+/* ── Hamburguesa (solo mobile) ──────────────────── */
+.topbar-menu-btn {
+    display: none;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--hu-border);
+    border-radius: 12px;
+    background: var(--hu-surface);
+    color: var(--hu-primary);
+    font-size: 1.6rem;
+    cursor: pointer;
+    transition: background var(--transition), border-color var(--transition);
+}
+
+.topbar-menu-btn:hover {
+    background: var(--hu-background);
+    border-color: var(--hu-primary);
+}
+
+.topbar-text {
+    min-width: 0;
+    flex: 1;
+}
+
+.topbar-greeting {
+    margin-bottom: 0;
+}
+
+@media (max-width: 991.98px) {
+    .topbar {
+        height: 72px;
+        padding: 0 24px;
+        gap: 14px;
+        flex-shrink: 0;
+    }
+
+    .topbar-menu-btn { display: flex; }
+}
+
+@media (max-width: 575.98px) {
+    .topbar {
+        height: 64px;
+        padding: 0 16px;
+        gap: 12px;
+    }
+
+    .topbar-greeting { font-size: 1rem; }
+
+    .topbar-title { font-size: 9px; letter-spacing: 1.5px; }
+
+    .topbar-user { gap: 0; }
+
+    .avatar {
+        width: 40px;
+        height: 40px;
+        font-size: .85rem;
+    }
+}

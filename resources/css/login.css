@@ -1,15 +1,17 @@
 .login-page {
-    min-height: 100vh;
+    /* body tiene overflow:hidden (layout.css): el scroll lo resuelve esta pantalla */
+    height: 100vh;
+    height: 100dvh;
     display: flex;
-    justify-content: center;
-    align-items: center;
+    padding: 2rem 1rem;
     background: var(--hu-primary);
     position: relative;
-    overflow: hidden;
+    overflow-x: hidden;
+    overflow-y: auto;
 }
 
 .login-background {
-    position: absolute;
+    position: fixed;
     inset: 0;
     background:
         radial-gradient(circle at top right,
@@ -26,7 +28,7 @@
 .login-card {
     width: 100%;
     max-width: 480px; 
-    max-height: calc(100vh - 4rem);
+    margin: auto; /* centra, y si no entra en pantalla permite scrollear sin cortar el arriba */
     background: var(--hu-surface);
     border-top: 8px solid var(--hu-secondary); 
     border-radius: 24px;
@@ -160,4 +162,25 @@
     font-size: .78rem;
     color: var(--hu-text-secondary);
     font-family: monospace;
+}
+
+
+/* ── Responsive ─────────────────────────────────── */
+@media (max-width: 575.98px) {
+    .login-page { padding: 1rem .75rem; }
+
+    .login-card {
+        padding: 1.75rem 1.25rem;
+        border-radius: 20px;
+    }
+
+    .login-logo img { width: 72px; }
+
+    .login-subtitle { margin-bottom: 1.25rem; }
+
+    .login-footer { margin-top: 1.5rem; }
+}
+
+@media (max-width: 400px) {
+    .demo-credentials__grid { grid-template-columns: 1fr; }
 }

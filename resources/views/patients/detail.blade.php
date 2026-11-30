@@ -8,8 +8,10 @@
 
 <x-app-layout>
 
-    {{-- Botón volver --}}
-    <a href="{{ route('patients.index') }}" class="patient-back-link">
+    @php $desdeInicio = request('from') === 'dashboard'; @endphp
+
+    {{-- Botón volver: vuelve a donde se abrió el paciente (inicio o listado) --}}
+    <a href="{{ $desdeInicio ? route('dashboard') : route('patients.index') }}" class="patient-back-link">
         <i class="bi bi-arrow-left"></i>
         Volver
     </a>
@@ -41,7 +43,7 @@
 
             </div>
 
-            <a href="{{ route('patients.show', $persona->id) }}" class="btn-detail-history">
+            <a href="{{ route('patients.show', array_filter(['patient' => $persona->id, 'from' => $desdeInicio ? 'dashboard' : null])) }}" class="btn-detail-history">
                 <i class="bi bi-clipboard2-heart"></i>
                 Historia Clínica
             </a>

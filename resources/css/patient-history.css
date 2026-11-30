@@ -15,6 +15,11 @@
 
 .search-form{
     margin-bottom:8px;
+    flex-wrap:wrap;
+}
+
+.search-form .search-input-wrapper{
+    min-width:240px;
 }
 
 .search-form .form-select{
@@ -227,6 +232,8 @@
 
 .history-title{
 
+    overflow-wrap:anywhere;
+
     font-size:1rem;
 
     font-weight:700;
@@ -391,7 +398,7 @@
 
     border-radius:12px;
 
-    overflow:hidden;
+    overflow-x:auto; /* tablas de estudios anchas: scroll interno en vez de romper la página */
 
 }
 
@@ -439,8 +446,22 @@
 
     .history-right{
 
+        flex-direction:row;
+
+        align-items:baseline;
+
+        gap:10px;
+
+        margin-left:0;
+
+        min-width:0;
+
         text-align:left;
 
+    }
+
+    .history-hour{
+        margin-top:0;
     }
 
 }
@@ -642,4 +663,54 @@
     .btn-clear-filters{
         width:100%;
     }
+}
+
+
+/* ==========================================================
+   RESPONSIVE — mobile chico
+========================================================== */
+
+@media(max-width:768px){
+
+    .search-form .search-input-wrapper{
+        min-width:0;
+    }
+
+    .search-form .btn-detail-history{
+        width:100%;
+        justify-content:center;
+    }
+
+    .search-form .date-filter{
+        width:100%;
+    }
+
+}
+
+@media(max-width:575.98px){
+
+    .patient-history{
+        gap:16px;
+    }
+
+    .history-card .accordion-button{
+        padding:14px 14px;
+    }
+
+    .history-card .accordion-button::after{
+        margin-left:12px;
+    }
+
+    .history-detail{
+        padding:14px;
+    }
+
+    .history-select-row{
+        gap:8px;
+    }
+
+    .history-select-check{
+        padding-top:18px;
+    }
+
 }
