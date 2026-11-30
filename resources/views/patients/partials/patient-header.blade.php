@@ -1,6 +1,6 @@
 <div class="mb-4">
 
-    <a href="{{ route('patients.detail', $persona->id) }}" class="patient-back-link">
+    <a href="{{ route('patients.detail', array_filter(['id' => $persona->id, 'from' => request('from')])) }}" class="patient-back-link">
         <span class="material-symbols-outlined">arrow_back</span>
         Volver
     </a>

@@ -2,6 +2,7 @@
     'patients'    => collect(),
     'showControl' => true,    // true = Último Control (dashboard), false = Nro HC (pacientes)
     'showEstado'  => false,   // true = columna Estado (solo dashboard)
+    'from'        => null,    // desde dónde se abre el paciente (ej: 'dashboard'); define el destino de "Volver"
 ])
 
 <div class="patient-table-wrapper">
@@ -24,7 +25,7 @@
                 <tr
                     class="patient-row"
                     @if(isset($patient['id']))
-                        onclick="window.location='{{ route('patients.detail', $patient['id']) }}'"
+                        onclick="window.location='{{ route('patients.detail', array_filter(['id' => $patient['id'], 'from' => $from])) }}'"
                         style="cursor:pointer"
                     @endif
                 >

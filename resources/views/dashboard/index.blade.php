@@ -34,6 +34,7 @@
                 :patients="$turnos"
                 :showControl="true"
                 :showEstado="true"
+                from="dashboard"
             />
         </div>
     </div>

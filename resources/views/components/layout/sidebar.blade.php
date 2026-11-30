@@ -14,15 +14,22 @@
         </button>
     </div>
 
+    @php
+        // Un paciente abierto desde el Inicio mantiene marcado "Inicio", no "Pacientes"
+        $desdeInicio = request('from') === 'dashboard' && request()->routeIs('patients.*');
+        $inicioActivo = request()->routeIs('dashboard', 'calendar') || $desdeInicio;
+        $pacientesActivo = request()->routeIs('patients.*') && ! $desdeInicio;
+    @endphp
+
     <nav class="sidebar-nav">
 
-        <a href="{{ route('dashboard') }}" class="sidebar-link {{ request()->routeIs('dashboard') ? 'active' : '' }}">
+        <a href="{{ route('dashboard') }}" class="sidebar-link {{ $inicioActivo ? 'active' : '' }}">
             <i class="bi bi-house-door"></i>
             <span>Inicio</span>
         </a>
 
         <a href="{{ route('patients.index') }}"
-            class="sidebar-link {{ request()->routeIs('patients.*') ? 'active' : '' }}">
+            class="sidebar-link {{ $pacientesActivo ? 'active' : '' }}">
             <i class="bi bi-people"></i>
             <span>Pacientes</span>
         </a>
