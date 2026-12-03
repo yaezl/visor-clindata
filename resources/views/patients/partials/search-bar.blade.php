@@ -12,6 +12,8 @@
             class="form-control search-input"
             placeholder="Buscar por diagnóstico, médico o síntomas...">
 
+        <span id="contadorBusqueda" class="search-count d-none"></span>
+
     </div>
 
     <div class="date-filter">
@@ -62,6 +64,6 @@
         <span>Seleccionar todos los resultados</span>
     </label>
 
-    <span id="resumenResultados" class="history-toolbar-info"></span>
+    <span id="contadorSeleccion" class="history-toolbar-info d-none"></span>
 
 </div>

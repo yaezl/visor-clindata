@@ -37,7 +37,8 @@
             const hasta         = document.getElementById("fechaHasta");
             const btnLimpiar    = document.getElementById("limpiarFiltros");
             const selTodos      = document.getElementById("seleccionarTodos");
-            const resumen       = document.getElementById("resumenResultados");
+            const contBusqueda  = document.getElementById("contadorBusqueda");
+            const contSeleccion = document.getElementById("contadorSeleccion");
             const btnVerMas     = document.getElementById("verMas");
             const sinResultados = document.getElementById("sinResultados");
             const form          = document.getElementById("exportForm");
@@ -83,6 +84,11 @@
                 selTodos.checked = coincidentes.length > 0 && marcados === coincidentes.length;
                 selTodos.indeterminate = marcados > 0 && marcados < coincidentes.length;
 
+                contSeleccion.textContent = seleccionados.size === 1
+                    ? "1 seleccionado"
+                    : `${seleccionados.size} seleccionados`;
+                contSeleccion.classList.toggle("d-none", seleccionados.size === 0);
+
                 btnTexto.textContent = seleccionados.size
                     ? `Exportar selección (${seleccionados.size})`
                     : "Exportar todo";
@@ -115,7 +121,12 @@
 
                 sinResultados.classList.toggle("d-none", coincidentes.length > 0);
 
-                resumen.textContent = `${coincidentes.length} de ${items.length} registros`;
+                const hayFiltro = buscador.value.trim() !== "" || desde.value || hasta.value;
+
+                contBusqueda.textContent = coincidentes.length === 1
+                    ? "1 resultado"
+                    : `${coincidentes.length} resultados`;
+                contBusqueda.classList.toggle("d-none", !hayFiltro);
 
                 actualizarSeleccion();
 

@@ -22,6 +22,25 @@
     min-width:240px;
 }
 
+.search-form .search-input{
+    padding-right:120px !important;
+}
+
+.search-count{
+    position:absolute;
+    top:50%;
+    right:14px;
+    transform:translateY(-50%);
+    padding:3px 10px;
+    border-radius:999px;
+    background:var(--hu-border);
+    color:var(--hu-text-secondary);
+    font-size:.78rem;
+    font-weight:600;
+    white-space:nowrap;
+    pointer-events:none;
+}
+
 .search-form .form-select{
 
     width:180px;
@@ -526,7 +545,7 @@
 .history-toolbar{
     display:flex;
     align-items:center;
-    justify-content:space-between;
+    justify-content:flex-start;
     gap:12px;
     margin:10px 4px 18px;
 }
